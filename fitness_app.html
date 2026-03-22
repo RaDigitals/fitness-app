@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل التمارين والتغذية</title>
+<style>
+:root {
+  --blue: #2563eb;
+  --blue-l: #eff6ff;
+  --blue-d: #1d4ed8;
+  --teal: #0d9488;
+  --teal-l: #f0fdfa;
+  --orange: #ea580c;
+  --orange-l: #fff7ed;
+  --green: #16a34a;
+  --green-l: #f0fdf4;
+  --gold: #d97706;
+  --gold-l: #fffbeb;
+  --gray: #6b7280;
+  --gray-l: #f9fafb;
+  --dark: #111827;
+  --border: #e5e7eb;
+  --white: #fff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.05);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, 'Arial Unicode MS', Arial, sans-serif;
+  direction: rtl;
+  background: #f3f4f6;
+  color: var(--dark);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f172a 100%);
+  padding: 28px 20px 20px;
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content:''; position:absolute; width:220px; height:220px; border-radius:50%;
+  background: rgba(37,99,235,.15); top:-60px; left:-40px; pointer-events:none;
+}
+.header::after {
+  content:''; position:absolute; width:150px; height:150px; border-radius:50%;
+  background: rgba(37,99,235,.1); bottom:-40px; right:-20px; pointer-events:none;
+}
+.header-top { display:flex; align-items:center; gap:14px; margin-bottom:16px; position:relative; z-index:1; }
+.header-icon {
+  width:52px; height:52px; border-radius:14px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px; flex-shrink:0; box-shadow: 0 4px 12px rgba(37,99,235,.4);
+}
+.header-title { color:#fff; font-size:22px; font-weight:700; line-height:1.2; }
+.header-sub { color:#93c5fd; font-size:13px; margin-top:3px; }
+.stats-row {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px; position:relative; z-index:1;
+}
+.stat {
+  background: rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15);
+  border-radius:10px; padding:10px 6px; text-align:center;
+}
+.stat-n { color:#60a5fa; font-size:20px; font-weight:800; line-height:1; }
+.stat-l { color:#cbd5e1; font-size:10px; margin-top:3px; }
+
+/* ── NAV TABS ── */
+.nav { 
+  background:#fff; border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.nav-inner {
+  display:flex; overflow-x:auto; scrollbar-width:none; gap:0;
+}
+.nav-inner::-webkit-scrollbar { display:none; }
+.tab-btn {
+  flex-shrink:0; padding:14px 16px; font-size:13px; font-weight:600;
+  border:none; background:none; cursor:pointer; color:var(--gray);
+  border-bottom:3px solid transparent; transition:all .2s;
+  white-space:nowrap; font-family:inherit; direction:rtl;
+}
+.tab-btn.active { color:var(--blue); border-bottom-color:var(--blue); }
+.tab-btn:hover:not(.active) { color:var(--dark); background:#f9fafb; }
+
+/* ── SECTIONS ── */
+.section { display:none; padding:16px; }
+.section.active { display:block; }
+
+/* ── PAGE TITLE ── */
+.page-title {
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:16px; padding-bottom:12px;
+  border-bottom:2px solid var(--border);
+}
+.page-title-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.page-title h2 { font-size:18px; font-weight:700; }
+
+/* ── OVERVIEW TABLE ── */
+.card {
+  background:var(--white); border-radius:var(--radius);
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  overflow:hidden; margin-bottom:14px;
+}
+.card-head {
+  padding:12px 16px; font-size:13px; font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.card-body { padding:0 16px 16px; }
+table { width:100%; border-collapse:collapse; }
+th {
+  padding:10px 12px; font-size:12px; font-weight:700;
+  text-align:center; color:#fff;
+}
+td {
+  padding:9px 12px; font-size:12px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+tr:last-child td { border-bottom:none; }
+.td-day { font-weight:700; text-align:center; }
+.td-name { text-align:right; }
+.td-c { text-align:center; }
+.td-bold { font-weight:700; text-align:center; }
+
+/* ── EXERCISE CARDS ── */
+.ex-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:var(--radius); margin-bottom:12px;
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.ex-header {
+  display:flex; align-items:center; gap:10px;
+  padding:12px 14px; cursor:pointer; user-select:none;
+  transition:background .15s;
+}
+.ex-header:hover { background:#fafafa; }
+.ex-num {
+  width:34px; height:34px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; flex-shrink:0;
+}
+.ex-info { flex:1; }
+.ex-name { font-size:14px; font-weight:700; line-height:1.3; }
+.ex-eng { font-size:11px; color:var(--gray); }
+.ex-right { display:flex; align-items:center; gap:8px; }
+.ex-sets {
+  padding:4px 10px; border-radius:999px;
+  font-size:12px; font-weight:700; white-space:nowrap;
+}
+.ex-chevron {
+  font-size:11px; color:var(--gray); transition:transform .2s;
+}
+.ex-chevron.open { transform:rotate(180deg); }
+.ex-body { display:none; padding:0 14px 14px; }
+.ex-body.open { display:block; }
+.ex-muscles {
+  font-size:11px; color:var(--gray); margin-bottom:10px;
+  padding-right:44px; display:flex; align-items:center; gap:6px;
+}
+.muscles-label { color:var(--gray); font-weight:600; white-space:nowrap; }
+.steps { list-style:none; padding-right:44px; margin-bottom:10px; }
+.step {
+  display:flex; gap:8px; align-items:flex-start;
+  padding:5px 0; border-bottom:1px solid #f3f4f6; font-size:12px; color:#374151;
+}
+.step:last-child { border-bottom:none; }
+.sn {
+  width:20px; height:20px; border-radius:50%;
+  background:#f3f4f6; display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700; flex-shrink:0; margin-top:1px; color:var(--gray);
+}
+.tip {
+  padding:8px 12px; border-radius:8px;
+  font-size:11px; font-weight:600; margin-right:44px;
+  display:flex; gap:6px; align-items:flex-start;
+}
+
+/* ── TIPS BOX ── */
+.tips-box {
+  background:var(--green-l); border:1px solid #bbf7d0;
+  border-radius:var(--radius); padding:14px 16px; margin-bottom:14px;
+}
+.tips-box h3 { color:var(--green); font-size:13px; font-weight:700; margin-bottom:10px; }
+.tip-row { display:flex; gap:8px; margin-bottom:6px; font-size:12px; }
+.tip-row:last-child { margin-bottom:0; }
+.tip-label { color:var(--green); font-weight:700; white-space:nowrap; flex-shrink:0; }
+
+/* ── MEAL PLAN ── */
+.macro-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+.macro-box { border-radius:10px; padding:12px; text-align:center; }
+.macro-val { font-size:17px; font-weight:800; line-height:1.2; }
+.macro-lbl { font-size:10px; margin-top:3px; }
+
+.meal-day {
+  background:#fff; border-radius:var(--radius);
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  margin-bottom:12px; overflow:hidden;
+}
+.meal-day-title {
+  padding:10px 14px; font-size:13px; font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.meal-table { width:100%; border-collapse:collapse; }
+.meal-table td {
+  padding:8px 12px; font-size:12px; border-bottom:1px solid #f3f4f6;
+}
+.meal-table tr:last-child td { border-bottom:none; }
+.meal-name-cell {
+  font-weight:700; font-size:11px; text-align:center;
+  width:24%; white-space:nowrap;
+}
+.meal-content-cell { text-align:right; }
+
+/* ── PROTEIN TABLE ── */
+.protein-table th { text-align:center; }
+.protein-table .td-name { text-align:right; }
+.protein-table .td-val { text-align:center; font-weight:700; color:var(--green); }
+.protein-table tr:nth-child(odd) td { background:var(--green-l); }
+
+/* ── TIMELINE ── */
+.timeline { margin-bottom:20px; }
+.tl-item {
+  display:flex; gap:14px; margin-bottom:12px;
+  background:#fff; border-radius:var(--radius);
+  border:1px solid var(--border); padding:12px 14px;
+  box-shadow:var(--shadow);
+}
+.tl-dot-wrap { display:flex; flex-direction:column; align-items:center; gap:0; flex-shrink:0; }
+.tl-dot { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#fff; flex-shrink:0; }
+.tl-content { flex:1; }
+.tl-phase { font-size:12px; font-weight:700; margin-bottom:2px; }
+.tl-week { font-size:11px; color:var(--gray); margin-bottom:4px; }
+.tl-desc { font-size:12px; color:#374151; }
+
+/* ── GOLDEN BOX ── */
+.golden-box {
+  background:var(--gold-l); border:2px solid var(--gold);
+  border-radius:var(--radius); padding:18px 20px; text-align:center;
+  margin-top:16px;
+}
+.golden-box p { font-size:15px; font-weight:700; color:#92400e; }
+.golden-box span { font-size:12px; color:#78350f; margin-top:6px; display:block; }
+
+/* ── PROGRESS SECTION ── */
+.progress-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+.progress-card {
+  background:#fff; border-radius:var(--radius);
+  border:1px solid var(--border); padding:14px;
+  box-shadow:var(--shadow);
+}
+.progress-card h4 { font-size:12px; color:var(--gray); margin-bottom:6px; }
+.progress-card .big { font-size:26px; font-weight:800; }
+.progress-card .sub { font-size:11px; color:var(--gray); margin-top:2px; }
+.progress-bar-wrap { background:#f3f4f6; border-radius:999px; height:6px; margin-top:8px; overflow:hidden; }
+.progress-bar { height:6px; border-radius:999px; transition:width .6s ease; }
+
+/* ── WEEK BADGE ── */
+.week-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 12px; border-radius:999px;
+  font-size:12px; font-weight:700; margin-bottom:10px;
+}
+
+/* animations */
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.section.active > * { animation: fadeIn .25s ease both; }
+.section.active > *:nth-child(1) { animation-delay:.02s }
+.section.active > *:nth-child(2) { animation-delay:.06s }
+.section.active > *:nth-child(3) { animation-delay:.10s }
+.section.active > *:nth-child(4) { animation-delay:.14s }
+.section.active > *:nth-child(5) { animation-delay:.18s }
+
+/* scroll to top btn */
+.fab {
+  position:fixed; bottom:20px; left:20px;
+  width:40px; height:40px; border-radius:50%;
+  background:var(--blue); color:#fff; border:none;
+  font-size:18px; cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,.4);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .2s; z-index:99;
+}
+.fab.visible { opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-icon">🏋️</div>
+    <div>
+      <div class="header-title">دليل التمارين والتغذية</div>
+      <div class="header-sub">برنامج المبتدئين — 12 أسبوع للتضخيم</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">أيام تمرين</div></div>
+    <div class="stat"><div class="stat-n">15</div><div class="stat-l">تمريناً</div></div>
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">أيام غذاء</div></div>
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">أسبوع</div></div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<div class="nav">
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showTab('overview')">📋 نظرة عامة</button>
+    <button class="tab-btn" onclick="showTab('dayA')">💪 اليوم A</button>
+    <button class="tab-btn" onclick="showTab('dayB')">💪 اليوم B</button>
+    <button class="tab-btn" onclick="showTab('dayC')">💪 اليوم C</button>
+    <button class="tab-btn" onclick="showTab('diet')">🥗 التغذية</button>
+    <button class="tab-btn" onclick="showTab('progress')">📈 التقدم</button>
+  </div>
+</div>
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div class="section active" id="sec-overview">
+  <div class="page-title">
+    <div class="page-title-dot" style="background:var(--blue)"></div>
+    <h2>نظرة عامة على البرنامج</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:var(--blue-l);color:var(--blue-d)">📅 جدول الأسبوع</div>
+    <table>
+      <thead><tr style="background:var(--blue)">
+        <th>اليوم</th><th>النوع</th><th>المجموعات</th><th>التكرارات</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:var(--blue-l)">
+          <td class="td-day">السبت</td>
+          <td class="td-name" style="cursor:pointer;color:var(--blue);font-weight:600" onclick="showTab('dayA')">اليوم A — صدر / كتف / ترايسبس ←</td>
+          <td class="td-c">3</td><td class="td-bold" style="color:var(--blue)">10-12</td>
+        </tr>
+        <tr><td class="td-day" style="color:var(--gray)">الأحد</td><td class="td-name" style="color:var(--gray)">راحة — تمدد خفيف</td><td class="td-c">—</td><td class="td-c">—</td></tr>
+        <tr style="background:var(--teal-l)">
+          <td class="td-day">الاثنين</td>
+          <td class="td-name" style="cursor:pointer;color:var(--teal);font-weight:600" onclick="showTab('dayB')">اليوم B — ظهر / بايسبس ←</td>
+          <td class="td-c">3</td><td class="td-bold" style="color:var(--teal)">10-12</td>
+        </tr>
+        <tr><td class="td-day" style="color:var(--gray)">الثلاثاء</td><td class="td-name" style="color:var(--gray)">راحة</td><td class="td-c">—</td><td class="td-c">—</td></tr>
+        <tr style="background:var(--orange-l)">
+          <td class="td-day">الأربعاء</td>
+          <td class="td-name" style="cursor:pointer;color:var(--orange);font-weight:600" onclick="showTab('dayC')">اليوم C — أرجل / بطن ←</td>
+          <td class="td-c">3</td><td class="td-bold" style="color:var(--orange)">12-20</td>
+        </tr>
+        <tr><td class="td-day" style="color:var(--gray)">الخميس</td><td class="td-name" style="color:var(--gray)">راحة</td><td class="td-c">—</td><td class="td-c">—</td></tr>
+        <tr><td class="td-day" style="color:var(--gray)">الجمعة</td><td class="td-name" style="color:var(--gray)">راحة أو تمشي خفيف</td><td class="td-c">—</td><td class="td-c">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tips-box">
+    <h3>⚡ قواعد مهمة قبل البداية</h3>
+    <div class="tip-row"><span class="tip-label">الإحماء:</span><span>5-10 دقائق قبل كل جلسة — تمشي خفيف أو تمدد ديناميكي</span></div>
+    <div class="tip-row"><span class="tip-label">الأوزان:</span><span>ابدأ بأوزان خفيفة الأسبوع الأول وركز على الشكل الصحيح</span></div>
+    <div class="tip-row"><span class="tip-label">الراحة:</span><span>60-90 ثانية بين المجموعات للتمارين الكبيرة</span></div>
+    <div class="tip-row"><span class="tip-label">التقدم:</span><span>زد الوزن تدريجياً كل أسبوعين عندما يصبح التمرين سهلاً</span></div>
+    <div class="tip-row"><span class="tip-label">الترطيب:</span><span>3 لترات ماء يومياً على الأقل</span></div>
+    <div class="tip-row"><span class="tip-label">النوم:</span><span>7-8 ساعات إلزامية — العضل يكبر في النوم مو في الصالة</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ DAY A ══════════════ -->
+<div class="section" id="sec-dayA">
+  <div class="page-title">
+    <div class="page-title-dot" style="background:var(--blue)"></div>
+    <h2 style="color:var(--blue)">اليوم A — الصدر والكتف والترايسبس (السبت)</h2>
+  </div>
+
+  <!-- Ex 1 -->
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--blue-l);color:var(--blue-d)">1</div>
+      <div class="ex-info">
+        <div class="ex-name">ضغط الصدر المسطح</div>
+        <div class="ex-eng">Dumbbell Bench Press</div>
+      </div>
+      <div class="ex-right">
+        <div class="ex-sets" style="background:var(--blue-l);color:var(--blue-d)">3 × 10-12</div>
+        <div class="ex-chevron">▼</div>
+      </div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الصدر الكبير، الترايسبس، الكتف الأمامي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>استلقِ على الكرسي المسطح، قدماك ثابتتان على الأرض</span></li>
+        <li class="step"><div class="sn">2</div><span>امسك الدمبل بمستوى الصدر، مرفقيك بزاوية 45 درجة</span></li>
+        <li class="step"><div class="sn">3</div><span>ادفع الدمبل للأعلى حتى تمتد الذراعان بالكامل</span></li>
+        <li class="step"><div class="sn">4</div><span>أنزل ببطء حتى يلمس الدمبل مستوى الصدر</span></li>
+      </ul>
+      <div class="tip" style="background:var(--blue-l);color:var(--blue-d)">💡 حافظ على ظهرك ملامساً للكرسي تماماً طوال الوقت</div>
+    </div>
+  </div>
+
+  <!-- Ex 2 -->
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--blue-l);color:var(--blue-d)">2</div>
+      <div class="ex-info">
+        <div class="ex-name">ضغط الصدر المائل</div>
+        <div class="ex-eng">Incline Dumbbell Press</div>
+      </div>
+      <div class="ex-right">
+        <div class="ex-sets" style="background:var(--blue-l);color:var(--blue-d)">3 × 10-12</div>
+        <div class="ex-chevron">▼</div>
+      </div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الصدر العلوي، الكتف الأمامي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>اضبط الكرسي على زاوية 30-45 درجة</span></li>
+        <li class="step"><div class="sn">2</div><span>نفس وضعية الضغط المسطح لكن مع ميل الجذع</span></li>
+        <li class="step"><div class="sn">3</div><span>ادفع الدمبل بزاوية الكرسي لا للأمام</span></li>
+      </ul>
+      <div class="tip" style="background:var(--blue-l);color:var(--blue-d)">💡 كلما زادت الزاوية كلما شغّل الصدر العلوي أكثر</div>
+    </div>
+  </div>
+
+  <!-- Ex 3 -->
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--blue-l);color:var(--blue-d)">3</div>
+      <div class="ex-info">
+        <div class="ex-name">ضغط الكتف بالدمبل</div>
+        <div class="ex-eng">Dumbbell Shoulder Press</div>
+      </div>
+      <div class="ex-right">
+        <div class="ex-sets" style="background:var(--blue-l);color:var(--blue-d)">3 × 10-12</div>
+        <div class="ex-chevron">▼</div>
+      </div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الدالي، الترايسبس، الصدر العلوي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>اجلس مستقيماً، الدمبل على مستوى الكتف</span></li>
+        <li class="step"><div class="sn">2</div><span>ادفع الدمبل للأعلى حتى تمتد الذراعان</span></li>
+        <li class="step"><div class="sn">3</div><span>أنزل ببطء للوضع الابتدائي</span></li>
+      </ul>
+      <div class="tip" style="background:var(--blue-l);color:var(--blue-d)">💡 لا تقوّس ظهرك — الظهر مستقيم طوال التمرين</div>
+    </div>
+  </div>
+
+  <!-- Ex 4 -->
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--blue-l);color:var(--blue-d)">4</div>
+      <div class="ex-info">
+        <div class="ex-name">رفع جانبي للكتف</div>
+        <div class="ex-eng">Lateral Raise</div>
+      </div>
+      <div class="ex-right">
+        <div class="ex-sets" style="background:var(--blue-l);color:var(--blue-d)">3 × 12-15</div>
+        <div class="ex-chevron">▼</div>
+      </div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الجزء الجانبي من الدالي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف مستقيماً، الدمبل على جانبيك</span></li>
+        <li class="step"><div class="sn">2</div><span>ارفع الذراعين للجانب ببطء حتى مستوى الكتف</span></li>
+        <li class="step"><div class="sn">3</div><span>ثبّت ثانية في الأعلى ثم أنزل ببطء كامل</span></li>
+      </ul>
+      <div class="tip" style="background:var(--blue-l);color:var(--blue-d)">💡 ابدأ بأوزان خفيفة جداً — صعب حتى بأوزان صغيرة</div>
+    </div>
+  </div>
+
+  <!-- Ex 5 -->
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--blue-l);color:var(--blue-d)">5</div>
+      <div class="ex-info">
+        <div class="ex-name">تمديد الترايسبس</div>
+        <div class="ex-eng">Tricep Kickback</div>
+      </div>
+      <div class="ex-right">
+        <div class="ex-sets" style="background:var(--blue-l);color:var(--blue-d)">3 × 12</div>
+        <div class="ex-chevron">▼</div>
+      </div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الترايسبس (خلف الذراع)</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>انحنِ للأمام، ثبّت الكوع بجانب جذعك</span></li>
+        <li class="step"><div class="sn">2</div><span>مدّ الساعد للخلف حتى يستقيم الذراع تماماً</span></li>
+        <li class="step"><div class="sn">3</div><span>أعد الساعد ببطء لزاوية 90 درجة</span></li>
+      </ul>
+      <div class="tip" style="background:var(--blue-l);color:var(--blue-d)">💡 الكوع ثابت لا يتحرك — فقط الساعد هو الذي يتحرك</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DAY B ══════════════ -->
+<div class="section" id="sec-dayB">
+  <div class="page-title">
+    <div class="page-title-dot" style="background:var(--teal)"></div>
+    <h2 style="color:var(--teal)">اليوم B — الظهر والبايسبس (الاثنين)</h2>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--teal-l);color:var(--teal)">1</div>
+      <div class="ex-info"><div class="ex-name">سحب الظهر الأحادي</div><div class="ex-eng">Dumbbell Row</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--teal-l);color:var(--teal)">3 × 10-12</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> العضلة الظهرية العريضة، الترابيزيوس، البايسبس</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>ضع ركبتك ويدك على الكرسي، جذعك موازٍ للأرض</span></li>
+        <li class="step"><div class="sn">2</div><span>اسحب الدمبل للأعلى نحو خصرك، الكوع للخلف</span></li>
+        <li class="step"><div class="sn">3</div><span>ثبّت ثانية في الأعلى ثم أنزل ببطء</span></li>
+        <li class="step"><div class="sn">4</div><span>كرر مع الجانب الثاني</span></li>
+      </ul>
+      <div class="tip" style="background:var(--teal-l);color:var(--teal)">💡 فكّر أنك "تشد قميصك" — يساعد على تفعيل عضلة الظهر</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--teal-l);color:var(--teal)">2</div>
+      <div class="ex-info"><div class="ex-name">الرفع الأرضي بالدمبل</div><div class="ex-eng">Dumbbell Deadlift</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--teal-l);color:var(--teal)">3 × 10</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الظهر الكامل، الهامسترينج، الأرداف</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف والدمبل أمامك، انحنِ من الورك مع ركبتين مثنيتين قليلاً</span></li>
+        <li class="step"><div class="sn">2</div><span>ظهرك مستقيم تماماً — هذا أهم شيء في هذا التمرين</span></li>
+        <li class="step"><div class="sn">3</div><span>ارفع الجذع للأعلى بقوة الأرجل والورك لا الظهر</span></li>
+      </ul>
+      <div class="tip" style="background:var(--teal-l);color:var(--teal)">💡 ابدأ بوزن خفيف جداً — تقوس الظهر خطير</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--teal-l);color:var(--teal)">3</div>
+      <div class="ex-info"><div class="ex-name">رفع الكتفين</div><div class="ex-eng">Dumbbell Shrug</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--teal-l);color:var(--teal)">3 × 15</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الترابيزيوس العلوي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف مستقيماً، الدمبل على جانبيك، الذراعان مستقيمتان</span></li>
+        <li class="step"><div class="sn">2</div><span>ارفع كتفيك للأعلى مباشرة كأنك "تتعجب"</span></li>
+        <li class="step"><div class="sn">3</div><span>أمسك ثانية في الأعلى ثم أنزل ببطء كامل</span></li>
+      </ul>
+      <div class="tip" style="background:var(--teal-l);color:var(--teal)">💡 لا تلف الكتفين — الحركة للأعلى فقط</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--teal-l);color:var(--teal)">4</div>
+      <div class="ex-info"><div class="ex-name">تمرين البايسبس</div><div class="ex-eng">Bicep Curl</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--teal-l);color:var(--teal)">3 × 12</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> البايسبس، الساعد</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف مستقيماً، الكوع ملاصق تماماً لجانبك</span></li>
+        <li class="step"><div class="sn">2</div><span>ارفع الدمبل نحو الكتف بتحريك الساعد فقط</span></li>
+        <li class="step"><div class="sn">3</div><span>أنزل ببطء — الإنزال مهم مثل الرفع</span></li>
+      </ul>
+      <div class="tip" style="background:var(--teal-l);color:var(--teal)">💡 لا تستخدم الجذع أو الظهر للمساعدة في الرفع</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--teal-l);color:var(--teal)">5</div>
+      <div class="ex-info"><div class="ex-name">تمرين هامر كيرل</div><div class="ex-eng">Hammer Curl</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--teal-l);color:var(--teal)">3 × 12</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> البريكيالس، البايسبس، الساعد</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>نفس تمرين البايسبس تماماً</span></li>
+        <li class="step"><div class="sn">2</div><span>الفرق الوحيد: الإمساك عمودي (إبهامك للأعلى)</span></li>
+      </ul>
+      <div class="tip" style="background:var(--teal-l);color:var(--teal)">💡 هامر + بايسبس كيرل معاً يعطيانك ذراعاً أكثر اتزاناً وضخامة</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DAY C ══════════════ -->
+<div class="section" id="sec-dayC">
+  <div class="page-title">
+    <div class="page-title-dot" style="background:var(--orange)"></div>
+    <h2 style="color:var(--orange)">اليوم C — الأرجل والبطن (الأربعاء)</h2>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--orange-l);color:var(--orange)">1</div>
+      <div class="ex-info"><div class="ex-name">سكوات كوب الذهب</div><div class="ex-eng">Goblet Squat</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--orange-l);color:var(--orange)">3 × 12</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الرباعية، الأرداف، الهامسترينج، الكور</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف والقدمان بعرض الكتفين أو أعرض قليلاً</span></li>
+        <li class="step"><div class="sn">2</div><span>امسك الدمبل الواحد بكلتا يديك أمام صدرك</span></li>
+        <li class="step"><div class="sn">3</div><span>انزل كأنك تجلس على كرسي، ظهرك مستقيم</span></li>
+        <li class="step"><div class="sn">4</div><span>الركبتان تتجهان للخارج نحو أصابع القدم</span></li>
+      </ul>
+      <div class="tip" style="background:var(--orange-l);color:var(--orange)">💡 انظر للأمام طوال الوقت لا للأسفل</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--orange-l);color:var(--orange)">2</div>
+      <div class="ex-info"><div class="ex-name">تمرين اللانج</div><div class="ex-eng">Dumbbell Lunge</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--orange-l);color:var(--orange)">3 × 10/رجل</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الرباعية، الأرداف، الهامسترينج</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف مستقيماً، الدمبل على جانبيك</span></li>
+        <li class="step"><div class="sn">2</div><span>خطوة كبيرة للأمام، اخفض جسمك للأسفل</span></li>
+        <li class="step"><div class="sn">3</div><span>الركبة الأمامية زاوية 90 درجة، الخلفية تقترب من الأرض</span></li>
+        <li class="step"><div class="sn">4</div><span>ادفع بالرجل الأمامية للعودة للوقوف</span></li>
+      </ul>
+      <div class="tip" style="background:var(--orange-l);color:var(--orange)">💡 الركبة الأمامية لا تتجاوز أطراف القدم</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--orange-l);color:var(--orange)">3</div>
+      <div class="ex-info"><div class="ex-name">رفع أرضي روماني</div><div class="ex-eng">Romanian Deadlift</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--orange-l);color:var(--orange)">3 × 12</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الهامسترينج، الأرداف، الظهر السفلي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف والدمبل أمامك، الأرجل شبه مستقيمة</span></li>
+        <li class="step"><div class="sn">2</div><span>انحنِ من الورك، أنزل الدمبل على طول الرجلين</span></li>
+        <li class="step"><div class="sn">3</div><span>أنزل حتى تشعر بشد في الهامسترينج ثم ارجع للوقوف</span></li>
+      </ul>
+      <div class="tip" style="background:var(--orange-l);color:var(--orange)">💡 الفرق عن الديدليفت العادي: الأرجل شبه مستقيمة</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--orange-l);color:var(--orange)">4</div>
+      <div class="ex-info"><div class="ex-name">رفع أصابع القدم</div><div class="ex-eng">Calf Raise</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--orange-l);color:var(--orange)">3 × 20</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> عضلة الساق (السمانة)</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>قف مستقيماً، الدمبل على جانبيك</span></li>
+        <li class="step"><div class="sn">2</div><span>ارفع نفسك على أطراف أصابع القدم ببطء</span></li>
+        <li class="step"><div class="sn">3</div><span>أمسك ثانية في الأعلى ثم أنزل ببطء كامل</span></li>
+      </ul>
+      <div class="tip" style="background:var(--orange-l);color:var(--orange)">💡 ضع مقدمة قدميك على درجة سلم للمدى الأكبر</div>
+    </div>
+  </div>
+
+  <div class="ex-card">
+    <div class="ex-header" onclick="toggle(this)">
+      <div class="ex-num" style="background:var(--orange-l);color:var(--orange)">5</div>
+      <div class="ex-info"><div class="ex-name">البلانك والبطن</div><div class="ex-eng">Plank / Crunch</div></div>
+      <div class="ex-right"><div class="ex-sets" style="background:var(--orange-l);color:var(--orange)">3 × 30 ث</div><div class="ex-chevron">▼</div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-muscles"><span class="muscles-label">العضلات:</span> الكور، البطن، الظهر السفلي</div>
+      <ul class="steps">
+        <li class="step"><div class="sn">1</div><span>استند على ساعديك وأصابع قدميك</span></li>
+        <li class="step"><div class="sn">2</div><span>جسمك خط مستقيم من الرأس للكعب</span></li>
+        <li class="step"><div class="sn">3</div><span>شدّ البطن والأرداف طوال فترة التمرين</span></li>
+        <li class="step"><div class="sn">4</div><span>تنفس بشكل طبيعي، لا تحبس أنفاسك</span></li>
+      </ul>
+      <div class="tip" style="background:var(--orange-l);color:var(--orange)">💡 ابدأ بـ 20 ثانية وزد بالتدريج أسبوعياً</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DIET ══════════════ -->
+<div class="section" id="sec-diet">
+  <div class="page-title">
+    <div class="page-title-dot" style="background:var(--green)"></div>
+    <h2 style="color:var(--green)">الجدول الغذائي الأسبوعي</h2>
+  </div>
+
+  <div class="macro-row">
+    <div class="macro-box" style="background:var(--blue-l)">
+      <div class="macro-val" style="color:var(--blue)">2500</div>
+      <div class="macro-lbl" style="color:var(--blue-d)">سعرة / يوم</div>
+    </div>
+    <div class="macro-box" style="background:var(--green-l)">
+      <div class="macro-val" style="color:var(--green)">110 ج</div>
+      <div class="macro-lbl" style="color:var(--green)">بروتين</div>
+    </div>
+    <div class="macro-box" style="background:var(--orange-l)">
+      <div class="macro-val" style="color:var(--orange)">300 ج</div>
+      <div class="macro-lbl" style="color:var(--orange)">كارب</div>
+    </div>
+    <div class="macro-box" style="background:var(--gold-l)">
+      <div class="macro-val" style="color:var(--gold)">70 ج</div>
+      <div class="macro-lbl" style="color:var(--gold)">دهون</div>
+    </div>
+  </div>
+
+  <!-- Saturday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:var(--blue-l);color:var(--blue-d)">💪 السبت — يوم تمرين A</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:var(--blue-l);color:var(--blue-d)">الفطور (7ص)</td><td class="meal-content-cell">بيض مسلوق 4 حبات + خبز أسمر 2 قطعة + لبن كامل كوب + موزة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:var(--blue-l);color:var(--blue-d)">وجبة خفيفة (10ص)</td><td class="meal-content-cell">زبادي يوناني + مكسرات مشكلة حفنة + تمر 3 حبات</td></tr>
+      <tr><td class="meal-name-cell" style="background:var(--blue-l);color:var(--blue-d)">الغداء (1م)</td><td class="meal-content-cell">صدر دجاج مشوي 250 جرام + أرز 1.5 كوب + سلطة خضراء + شوربة عدس</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fef9c3;color:#854d0e">قبل التمرين (5م)</td><td class="meal-content-cell">موزة + ملعقة عسل + كوب ماء</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fef9c3;color:#854d0e">بعد التمرين (8م)</td><td class="meal-content-cell">بيضتان + كوب لبن + تمر 4 حبات</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:var(--blue-l);color:var(--blue-d)">العشاء (9م)</td><td class="meal-content-cell">لحم بقري مشوي 200 جرام + خبز أسمر + خضار متنوعة</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Sunday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:#f1f5f9;color:#475569">😴 الأحد — راحة</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:#e2e8f0;color:#475569">الفطور (8ص)</td><td class="meal-content-cell">شكشوكة (3 بيضات + صلصة طماطم) + خبز + كوب شاي</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#e2e8f0;color:#475569">وجبة خفيفة (11ص)</td><td class="meal-content-cell">تفاحة + 30 جرام لوز + لبن</td></tr>
+      <tr><td class="meal-name-cell" style="background:#e2e8f0;color:#475569">الغداء (2م)</td><td class="meal-content-cell">سمك مشوي 250 جرام + أرز بسمتي كوب + سلطة + شوربة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#e2e8f0;color:#475569">وجبة خفيفة (5م)</td><td class="meal-content-cell">جبن قريش 100 جرام + خيار + طماطم</td></tr>
+      <tr><td class="meal-name-cell" style="background:#e2e8f0;color:#475569">العشاء (8م)</td><td class="meal-content-cell">دجاج مطبوخ 200 جرام + خبز + لبن زبادي</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#e2e8f0;color:#475569">قبل النوم</td><td class="meal-content-cell">كوب حليب دافئ + تمر 2 حبة</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Monday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:var(--teal-l);color:var(--teal)">💪 الاثنين — يوم تمرين B</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:#ccfbf1;color:#0f766e">الفطور (7ص)</td><td class="meal-content-cell">بيض مقلي 3 حبات + جبن + خبز أسمر + عصير برتقال</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#ccfbf1;color:#0f766e">وجبة خفيفة (10ص)</td><td class="meal-content-cell">تمر 5 حبات + لوز + زبادي</td></tr>
+      <tr><td class="meal-name-cell" style="background:#ccfbf1;color:#0f766e">الغداء (1م)</td><td class="meal-content-cell">كبدة مشوية 200 جرام + أرز + فاصوليا/عدس + سلطة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fef9c3;color:#854d0e">قبل التمرين (5م)</td><td class="meal-content-cell">تمر 5 حبات + كوب ماء</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fef9c3;color:#854d0e">بعد التمرين (8م)</td><td class="meal-content-cell">تونة معلبة علبة + خبز + طماطم</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#ccfbf1;color:#0f766e">العشاء (9م)</td><td class="meal-content-cell">دجاج مطبوخ مع الخضار 250 جرام + أرز نصف كوب</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Tuesday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:#f5f3ff;color:#6d28d9">😴 الثلاثاء — راحة</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:#ede9fe;color:#6d28d9">الفطور (8ص)</td><td class="meal-content-cell">فول مدمس كوب + بيض 2 حبة + خبز + زيت زيتون</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#ede9fe;color:#6d28d9">وجبة خفيفة (11ص)</td><td class="meal-content-cell">موزتان + كوب لبن + مكسرات</td></tr>
+      <tr><td class="meal-name-cell" style="background:#ede9fe;color:#6d28d9">الغداء (2م)</td><td class="meal-content-cell">لحم مفروم مع الخضار 250 جرام + معكرونة كوب + سلطة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#ede9fe;color:#6d28d9">وجبة خفيفة (5م)</td><td class="meal-content-cell">بيضة مسلوقة + جبن + خيار</td></tr>
+      <tr><td class="meal-name-cell" style="background:#ede9fe;color:#6d28d9">العشاء (8م)</td><td class="meal-content-cell">سمك سلمون 200 جرام + خضار مشوية + خبز أسمر</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#ede9fe;color:#6d28d9">قبل النوم</td><td class="meal-content-cell">كوب حليب + ملعقة عسل</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Wednesday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:var(--orange-l);color:var(--orange)">💪 الأربعاء — يوم تمرين C</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:#fed7aa;color:#c2410c">الفطور (7ص)</td><td class="meal-content-cell">شوفان بالحليب كوب + موزة + ملعقة زبدة فول + عسل</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fed7aa;color:#c2410c">وجبة خفيفة (10ص)</td><td class="meal-content-cell">تمر 5 حبات + مكسرات مشكلة + لبن</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fed7aa;color:#c2410c">الغداء (1م)</td><td class="meal-content-cell">صدر دجاج 250 جرام + بطاطس مشوية + سلطة + شوربة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fef9c3;color:#854d0e">قبل التمرين (5م)</td><td class="meal-content-cell">موزة + ملعقة عسل</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fef9c3;color:#854d0e">بعد التمرين (8م)</td><td class="meal-content-cell">بيضتان + كوب لبن + موزة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fed7aa;color:#c2410c">العشاء (9م)</td><td class="meal-content-cell">لحم بقري 200 جرام + أرز كوب + خضار مطبوخة</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Thursday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:#fffbeb;color:#92400e">😴 الخميس — راحة</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:#fde68a;color:#92400e">الفطور (8ص)</td><td class="meal-content-cell">بيض مقلي 4 حبات + فول + خبز سميد + لبن</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fde68a;color:#92400e">وجبة خفيفة (11ص)</td><td class="meal-content-cell">زبادي + فاكهة موسمية + مكسرات</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fde68a;color:#92400e">الغداء (2م)</td><td class="meal-content-cell">روبيان مشوي 250 جرام + أرز + خضار + عصير ليمون</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fde68a;color:#92400e">وجبة خفيفة (5م)</td><td class="meal-content-cell">جبن قريش + خيار + طماطم + خبز أسمر</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fde68a;color:#92400e">العشاء (8م)</td><td class="meal-content-cell">دجاج مع الأرز 250 جرام + سلطة خضراء</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fde68a;color:#92400e">قبل النوم</td><td class="meal-content-cell">كوب حليب دافئ</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Friday -->
+  <div class="meal-day">
+    <div class="meal-day-title" style="background:#fef2f2;color:#b91c1c">😴 الجمعة — راحة</div>
+    <table class="meal-table"><tbody>
+      <tr><td class="meal-name-cell" style="background:#fecaca;color:#b91c1c">الفطور (9ص)</td><td class="meal-content-cell">بيض مسلوق 4 حبات + خبز أسمر + زيت زيتون + زعتر + لبن</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fecaca;color:#b91c1c">وجبة خفيفة (12م)</td><td class="meal-content-cell">تمر + مكسرات + موزة</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fecaca;color:#b91c1c">الغداء (2م)</td><td class="meal-content-cell">دجاج مشوي 250 جرام + أرز + فاصوليا + سلطة + شوربة</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fecaca;color:#b91c1c">وجبة خفيفة (5م)</td><td class="meal-content-cell">تونة + خبز + طماطم</td></tr>
+      <tr><td class="meal-name-cell" style="background:#fecaca;color:#b91c1c">العشاء (8م)</td><td class="meal-content-cell">لحم مشوي 200 جرام + خضار + خبز</td></tr>
+      <tr style="background:#fafafa"><td class="meal-name-cell" style="background:#fecaca;color:#b91c1c">قبل النوم</td><td class="meal-content-cell">كوب حليب + تمر 2 حبة</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ══════════════ PROGRESS ══════════════ -->
+<div class="section" id="sec-progress">
+  <div class="page-title">
+    <div class="page-title-dot" style="background:var(--blue)"></div>
+    <h2>التقدم المتوقع خلال 12 أسبوع</h2>
+  </div>
+
+  <div class="progress-grid">
+    <div class="progress-card">
+      <h4>الوزن الحالي</h4>
+      <div class="big" style="color:var(--blue)">52 كج</div>
+      <div class="sub">طول 165 سم</div>
+    </div>
+    <div class="progress-card">
+      <h4>الهدف بعد 12 أسبوع</h4>
+      <div class="big" style="color:var(--green)">55-58 كج</div>
+      <div class="sub">+3.5 إلى +6.5 كيلو</div>
+    </div>
+    <div class="progress-card">
+      <h4>السعرات اليومية</h4>
+      <div class="big" style="color:var(--orange)">2500</div>
+      <div class="sub">سعرة حرارية</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:75%;background:var(--orange)"></div></div>
+    </div>
+    <div class="progress-card">
+      <h4>البروتين اليومي</h4>
+      <div class="big" style="color:var(--green)">110 ج</div>
+      <div class="sub">من مصادر متنوعة</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:85%;background:var(--green)"></div></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--gray)">1</div>
+      <div class="tl-content">
+        <div class="tl-phase">المرحلة الأولى</div>
+        <div class="tl-week">الأسبوع 1-2</div>
+        <div class="tl-desc">تعلم الشكل الصحيح للتمارين، وجع العضل طبيعي، بداية تحسن بسيط في القوة</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--blue)">2</div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--blue)">المرحلة الثانية</div>
+        <div class="tl-week">الأسبوع 3-5</div>
+        <div class="tl-desc">+1 إلى +2 كيلو في الوزن، فرق واضح في القوة، العضلة تبدأ تتشكل</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--teal)">3</div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--teal)">المرحلة الثالثة</div>
+        <div class="tl-week">الأسبوع 6-8</div>
+        <div class="tl-desc">الناس يلاحظون الفرق، الكتف والذراع أوضح في المرآة، ملابسك تبدأ تضيق بالكتف</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green)">4</div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--green)">المرحلة الرابعة</div>
+        <div class="tl-week">الأسبوع 9-12</div>
+        <div class="tl-desc">إجمالي +3.5 إلى +6.5 كيلو، فرق واضح جداً في الجسم كله، استعداد للانتقال لبرنامج متقدم</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:var(--green-l);color:var(--green)">🥩 أفضل مصادر البروتين</div>
+    <table class="protein-table">
+      <thead><tr style="background:var(--green)">
+        <th>المصدر</th><th>البروتين / 100 جرام</th><th>ملاحظة</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="td-name">صدر الدجاج المشوي</td><td class="td-val">31 جرام</td><td>الأفضل للتضخيم</td></tr>
+        <tr><td class="td-name">بيض كامل</td><td class="td-val">13 جرام</td><td>6 جرام للبيضة</td></tr>
+        <tr><td class="td-name">لحم بقري قليل الدهن</td><td class="td-val">26 جرام</td><td>كريتين طبيعي</td></tr>
+        <tr><td class="td-name">تونة معلبة</td><td class="td-val">25 جرام</td><td>سريع وسهل</td></tr>
+        <tr><td class="td-name">سمك السلمون</td><td class="td-val">25 جرام</td><td>أوميغا 3</td></tr>
+        <tr><td class="td-name">جبن القريش</td><td class="td-val">18 جرام</td><td>ممتاز قبل النوم</td></tr>
+        <tr><td class="td-name">زبادي يوناني</td><td class="td-val">10 جرام</td><td>سريع ومريح</td></tr>
+        <tr><td class="td-name">العدس المطبوخ</td><td class="td-val">9 جرام</td><td>كارب + بروتين</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="golden-box">
+    <p>🏆 الشرط الذهبي للتضخيم</p>
+    <span>الأكل + التمرين + النوم = عضل</span>
+    <span style="margin-top:8px;font-size:11px;color:#92400e">بدون كافي سعرات لن ترى نتائج مهما اتمرنت — الأكل هو 70% من المعادلة</span>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  const map = {overview:0, dayA:1, dayB:2, dayC:3, diet:4, progress:5};
+  btns[map[id]].classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.ex-chevron');
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+  if (open) header.style.background = '#fafafa';
+  else header.style.background = '';
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('fab').classList.toggle('visible', window.scrollY > 200);
+});
+</script>
+</body>
+</html>
